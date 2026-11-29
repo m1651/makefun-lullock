@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1126;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #title { position: fixed; left: 50%; top: 7%; transform: translateX(-50%); z-index: 5;
+    text-align: center; color: #e8e4f2; pointer-events: none; width: min(92vw, 560px); }
+  #title h1 { font-size: clamp(34px, 6vw, 54px); font-weight: 300; letter-spacing: 0.14em;
+    margin: 0 0 8px; }
+  #title p { margin: 6px 0; font-size: clamp(14px, 2.2vw, 17px); line-height: 1.5;
+    color: #c9c3de; }
+  #title p.small { font-size: 13px; color: #a9a3c4; }
+  #begin { pointer-events: auto; margin-top: 14px; background: rgba(242, 212, 146, 0.14);
+    color: #f2d492; border: 1px solid rgba(242, 212, 146, 0.65); border-radius: 999px;
+    padding: 10px 28px; font-size: 16px; letter-spacing: 0.06em; cursor: pointer; }
+  #begin:hover { background: rgba(242, 212, 146, 0.26); }
+  #hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 5;
+    color: #a9a3c4; font-size: 14px; text-align: center; pointer-events: none;
+    width: min(92vw, 560px); line-height: 1.5; }
+  #sound { position: fixed; right: 14px; top: 12px; z-index: 6; background: rgba(13, 17, 38, 0.6);
+    color: #c9c3de; border: 1px solid rgba(201, 195, 222, 0.4); border-radius: 999px;
+    padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  #again { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 6;
+    background: none; color: #c9c3de; border: 1px solid rgba(201, 195, 222, 0.4);
+    border-radius: 999px; padding: 8px 20px; font-size: 14px; cursor: pointer; }
+  #again:hover { border-color: #f2d492; color: #f2d492; }
+  .hidden { display: none !important; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lullock: turn the crescent moon slowly around the ring to gather the three dream motes, then breathe"></canvas>
+<div id="title">
+  <h1>LULLOCK</h1>
+  <p>A bedtime puzzle. One slow turning, one quiet wind-down.</p>
+  <p>Drag the crescent moon around the ring — gently — and gather the
+     three dream motes into its hollow. As each one settles, the night
+     deepens and the hum grows quieter. Then breathe, three slow breaths,
+     and sleep.</p>
+  <p class="small">No score. No timer. No fail state. Nothing to rush.</p>
+  <button id="begin" type="button">Begin the wind-down</button>
+</div>
+<div id="hint" class="hidden">Drag the moon slowly, or use the arrow keys. Gather the three dream motes.</div>
+<button id="sound" type="button" aria-pressed="true">sound: on</button>
+<button id="again" type="button" class="hidden">begin again</button>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
